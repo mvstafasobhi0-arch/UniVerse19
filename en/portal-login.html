@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Portal · Sign in | UniVerse University</title>
+<meta name="description" content="Sign in to the UniVerse student portal with your university email and password.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logo-96.png" sizes="96x96">
+<link rel="manifest" href="../manifest.webmanifest">
+<style>
+@font-face{font-family:'SG';src:url(../assets/fonts/SpaceGrotesk.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'UVArabic';src:url(../assets/fonts/PlexArabic-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'UVArabic';src:url(../assets/fonts/PlexArabic-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'UVArabic';src:url(../assets/fonts/PlexArabic-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--ink:#241a17;--mut:#8a7c72;--line:#e6ded3;--paper:#faf7f2;--crim:#795547;--bark:#5c4034;--soft:#f3ece3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'UVArabic',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.lg{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh}
+html[dir=ltr] .lg{grid-template-columns:.95fr 1.05fr}
+/* art side */
+.lg-art{position:relative;overflow:hidden;background:#3a2a23;display:flex;align-items:stretch}
+.lg-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.02) contrast(1.02)}
+.lg-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(28,15,11,.93) 6%,rgba(46,26,20,.62) 46%,rgba(60,32,26,.28)),radial-gradient(120% 80% at 78% 8%,rgba(121,85,71,.28),transparent 60%)}
+.lg-art-in{position:relative;z-index:1;padding:40px 48px 52px;color:#fff;width:100%;display:flex;flex-direction:column;justify-content:space-between;min-height:100%}
+.lg-brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+.lg-brand img{width:46px;height:auto;filter:brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.lg-brand span{font-family:'SG';font-weight:700;font-size:21px;letter-spacing:-.02em}
+.lg-brand span b{font-weight:700}
+.lg-quote{margin-top:auto}
+.lg-quote p{margin:0 0 14px;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:#e3b98f}
+.lg-quote h1{margin:0 0 12px;font-size:clamp(26px,2.6vw,38px);line-height:1.28;font-weight:700;letter-spacing:-.01em}
+.lg-quote span{display:block;font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.78);max-width:34ch}
+/* form side */
+.lg-form{display:flex;align-items:center;justify-content:center;padding:48px 32px;position:relative;overflow:hidden;background:radial-gradient(90% 70% at 100% 0%,#fdf3ea 0%,transparent 55%),linear-gradient(180deg,#fbf7f1,#f7f1e8)}
+.lg-card{width:100%;max-width:404px}
+.lg-k{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--crim);margin-bottom:12px}
+.lg-card h2{margin:0 0 10px;font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-.01em;position:relative;padding-bottom:14px}.lg-card h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:52px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--crim),#c9865c)}
+.lg-sub{margin:0 0 26px;font-size:14px;line-height:1.7;color:var(--mut)}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font-size:12.5px;font-weight:700;margin-bottom:7px;color:#4a3a32}
+.fld input{width:100%;height:52px;padding:0 16px;font-family:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #e3d8ca;border-radius:12px;box-shadow:0 1px 2px rgba(36,26,23,.04);transition:border-color .2s,box-shadow .2s}
+.fld input::placeholder{color:#b9ada4}
+.fld input:focus{outline:none;border-color:var(--crim);box-shadow:0 0 0 3px rgba(121,85,71,.1)}
+.lg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 20px;font-size:12.5px}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:#4a3a32;font-weight:600}
+.chk input{width:16px;height:16px;accent-color:var(--crim);margin:0}
+.lg-row a{color:var(--crim);font-weight:700;text-decoration:none}
+.lg-row a:hover{text-decoration:underline}
+.lg-btn{width:100%;height:54px;border:0;border-radius:12px;background:linear-gradient(180deg,#8a6455,#5f4238);color:#fff;font-family:inherit;
+  font-size:15.5px;font-weight:700;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 14px 28px -14px rgba(121,85,71,.85),0 1px 0 rgba(255,255,255,.14) inset}
+.lg-btn:hover{background:linear-gradient(180deg,#8a6455,#5f4238);box-shadow:0 18px 34px -14px rgba(121,85,71,.9)}
+.lg-btn:active{transform:translateY(1px)}
+.lg-err{margin:0 0 14px;padding:11px 14px;border-radius:10px;background:rgba(121,85,71,.07);
+  border:1px solid rgba(121,85,71,.22);color:#795547;font-size:12.5px;line-height:1.6;font-weight:600}
+.lg-demo{margin-top:22px;padding:15px 17px;border-radius:12px;background:linear-gradient(180deg,#fdf6ef,#f8efe4);border:1px dashed #d8c3ab;
+  display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.lg-demo b{font-size:12px;letter-spacing:.06em;color:var(--bark)}
+.lg-demo span{font-size:12.5px;color:#5d4a40}
+.lg-demo bdi{font-family:'SG';font-weight:700;color:var(--ink);letter-spacing:.02em}
+.lg-back{display:inline-block;margin-top:26px;font-size:13px;font-weight:700;color:var(--mut);text-decoration:none}
+.lg-back:hover{color:var(--crim)}
+@media(max-width:900px){
+  .lg{grid-template-columns:1fr}
+  html[dir=ltr] .lg{grid-template-columns:1fr}
+  .lg-art{min-height:230px}
+  .lg-art-in{padding:26px 24px 28px}
+  .lg-quote h1{font-size:24px}
+  .lg-quote span{display:none}
+  .lg-form{padding:34px 20px 44px}
+}
+</style>
+</head>
+<body>
+<main class="lg">
+  <section class="lg-art">
+    <img src="../assets/photos/campus-exterior-2.webp" alt="" width="1280" height="640" decoding="async">
+    <div class="lg-art-in">
+      <a class="lg-brand" href="index.html"><img src="../assets/logo-192.png" alt="UniVerse" width="192" height="143" decoding="async"><span><b>Uni</b>Verse</span></a>
+      <div class="lg-quote">
+        <p>Student portal</p>
+        <h1>Everything about your study<br>in one place</h1>
+        <span>Your schedule, course registration, results and fees.</span>
+      </div>
+    </div>
+  </section>
+  <section class="lg-form">
+    <div class="lg-card">
+      <span class="lg-k">Student portal</span>
+      <h2>Sign in</h2>
+      <p class="lg-sub">Sign in with your university ID and the password issued to you.</p>
+      <form id="lgf" novalidate>
+        <label class="fld"><span>University ID</span>
+          <input id="u" type="text" inputmode="numeric" autocomplete="username" placeholder="2023413" required aria-label="2023413"></label>
+        <label class="fld"><span>Password</span>
+          <input id="p" type="password" autocomplete="current-password" placeholder="••••••••" required aria-label="••••••••"></label>
+        <div class="lg-row">
+          <label class="chk"><input type="checkbox" id="r" checked><span>Keep me signed in on this device</span></label>
+          <a href="contact.html#support">Forgot your password?</a>
+        </div>
+        <p class="lg-err" id="err" role="alert" hidden>That ID or password is not correct. Try the demo details below.</p>
+        <button class="lg-btn" type="submit">Sign in</button>
+      </form>
+      <div class="lg-demo">
+        <b>Demo details</b>
+        <span>University ID <bdi>2023413</bdi></span>
+        <span>Password <bdi>Uni@2026</bdi></span>
+      </div>
+      <a class="lg-back" href="index.html">Back to the home page</a>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var U="2023413", P="Uni@2026";
+  var f=document.getElementById('lgf'), u=document.getElementById('u'), p=document.getElementById('p'), e=document.getElementById('err');
+  var next=new URLSearchParams(location.search).get('next');
+  if(!u.value && !p.value){ u.value=U; p.value=P; }
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!u.value && !p.value){ u.value=U; p.value=P; }
+  var ok = u.value.replace(/[^0-9]/g,'')===U && p.value.trim().toLowerCase()===P.toLowerCase();
+    if(!ok){ e.hidden=false; p.focus(); return; }
+    e.hidden=true;
+    try{ sessionStorage.setItem('uvPortal','1'); sessionStorage.setItem('uvPortalUser',U); }catch(_){}
+    location.href = (next && /^[\w.-]+\.html$/.test(next)) ? next : 'portal.html';
+  });
+  [u,p].forEach(function(el){el.addEventListener('input',function(){e.hidden=true;});});
+})();
+</script>
+</body>
+</html>
