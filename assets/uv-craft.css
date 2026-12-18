@@ -1,0 +1,682 @@
+/* ==========================================================================
+   uv-craft.css — kb13 detail layer (loaded LAST on every page)
+   --------------------------------------------------------------------------
+   One file, six jobs: type scale, vertical rhythm, interaction states,
+   accessibility, page furniture, image/CLS hygiene.
+
+   To revert: delete the single <link rel="stylesheet" href="assets/uv-craft.css">
+   at the end of each page (and assets/uv-craft.js). Nothing else in the
+   build depends on this file; every rule here is additive.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOKENS — one scale, referenced by everything below.
+      Spacing is a 4px grid: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80.
+      Type is a 1.25-ish ladder: 12.5 / 14 / 15 / 18 / 18.5 / 21 / 24 / 34 / 44.
+   -------------------------------------------------------------------------- */
+html body{
+  --uv-s1:4px;  --uv-s2:8px;  --uv-s3:12px; --uv-s4:16px; --uv-s5:24px;
+  --uv-s6:32px; --uv-s7:48px; --uv-s8:72px; --uv-s9:96px;
+  --uv-t-cap:12.5px; --uv-t-meta:14px; --uv-t-ui:15px; --uv-t-body:18px;
+  --uv-t-h4:18.5px; --uv-t-lead:22px; --uv-t-h3:26px; --uv-t-h2:40px; --uv-t-h1:48px;
+  --uv-lh-body:1.7; --uv-lh-head:1.24;
+  --uv-radius:12px;
+  --uv-focus:#ffffff;                 /* ring core: visible on dark photos */
+  --uv-focus-halo:rgba(38,23,18,.92); /* halo: visible on light paper */
+  --uv-ring:0 0 0 5.5px var(--uv-focus-halo);
+  --uv-ease:cubic-bezier(.22,.61,.21,1);
+  --uv-t-fast:160ms; --uv-t-mid:260ms;
+}
+@media (max-width:760px){
+  html body{
+    --uv-s8:48px; --uv-s9:56px;
+    --uv-t-h2:28px; --uv-t-h3:21px; --uv-t-h4:17px; --uv-t-lead:20px;
+    --uv-t-body:17px; --uv-t-ui:14.5px; --uv-t-meta:13.5px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. TYPE SCALE — restore the gap between page title, section title and
+      sub-head that the layered build had flattened (h2 was 43px against a
+      46px h1, h4 was 15.5px, smaller than body copy).
+   -------------------------------------------------------------------------- */
+html body h2,
+html body .h2x,
+html body .sec h2,
+html body .phead h2,
+html body .shead h2,
+html body .sec-h h2,
+html body .figs-h h2{
+  font-size:var(--uv-t-h2)!important;
+  line-height:var(--uv-lh-head)!important;
+  letter-spacing:-.012em!important;
+  font-weight:700!important;
+}
+html body h3,
+html body .pg h3,
+html body .rc-card b{
+  font-size:var(--uv-t-h3)!important;
+  line-height:1.38!important;
+  letter-spacing:0!important;
+  font-weight:600!important;
+}
+html body h4{font-size:var(--uv-t-h4)!important;line-height:1.42!important;letter-spacing:0!important;font-weight:700!important}
+
+/* page titles: one clear step above section titles (was 46px against a 40px h2) */
+html body section.phead h1,
+html body .phead h1{
+  font-size:54px!important;
+  line-height:1.14!important;
+  letter-spacing:-.014em!important;
+}
+html[lang="ar"] body section.phead h1,
+html[lang="ar"] body .phead h1{
+  line-height:1.32!important;
+  letter-spacing:0!important;
+}
+@media (max-width:760px){
+  html body section.phead h1,
+  html body .phead h1{font-size:30px!important;line-height:1.2!important}
+  html[lang="ar"] body section.phead h1,
+  html[lang="ar"] body .phead h1{line-height:1.36!important}
+}
+
+/* Arabic gets its own leading: no tracking (it breaks the joins), looser lines */
+html[lang="ar"] body h2,html[lang="ar"] body .h2x,html[lang="ar"] body .sec h2,
+html[lang="ar"] body .phead h2,html[lang="ar"] body .shead h2,html[lang="ar"] body .figs-h h2{
+  line-height:1.36!important;letter-spacing:0!important;
+}
+html[lang="ar"] body h3,html[lang="ar"] body h4{line-height:1.5!important;letter-spacing:0!important}
+html[lang="ar"] body p,html[lang="ar"] body li,html[lang="ar"] body dd{line-height:1.82!important}
+html[lang="ar"] body .lede,html[lang="ar"] body .lede3{line-height:1.78!important}
+
+/* UI text: buttons, tabs, chips, nav and form controls share one size */
+html body .btn,
+html body .btn-fill,
+html body .btn-line,
+html body .btn-sm,
+html body .srch-go,
+html body .btn-login,
+html body .sicon,
+html body .pf-act button,
+html body .u-a11y button{
+  font-size:var(--uv-t-ui)!important;
+  line-height:1.2!important;
+  letter-spacing:0!important;
+}
+/* the hero pair keeps the kb12 sizes: that composition was signed off */
+html body .hcta{letter-spacing:0!important}
+
+/* meta rows, captions, breadcrumb: one step under body, never under 13px */
+html body .crumb,
+html body .nmeta,
+html body .cap,
+html body small,
+html body .nf-crumb{font-size:var(--uv-t-meta)!important;line-height:1.6!important}
+html body .sysno,
+html body .kick2,
+html body .ovl{font-size:var(--uv-t-cap)!important;line-height:1.5!important}
+html[lang="en"] body .sysno,
+html[lang="en"] body .kick2{letter-spacing:.14em!important}
+html[lang="ar"] body .sysno,
+html[lang="ar"] body .kick2{letter-spacing:0!important}
+
+/* figures and table numbers line up */
+html body table,
+html body .num,
+html body .figs b,
+html body .st2 b,
+html body .jr-st b,
+html body [data-count]{font-variant-numeric:tabular-nums}
+
+/* --------------------------------------------------------------------------
+   3. VERTICAL RHYTHM — one section cadence, one head block, one card padding.
+   -------------------------------------------------------------------------- */
+html body section.pg,
+html body section.sec,
+html body section.fsec,
+html body section.dates,
+html body section.steps,
+html body section.req,
+html body section.fees,
+html body section.sch,
+html body section.faq,
+html body section.trk,
+html body section.sys,
+html body section.evts{
+  padding-block:var(--uv-s9);
+}
+html body section.cta-band{padding-block:var(--uv-s8)}
+
+/* section head: eyebrow -> title -> lede, always the same two gaps */
+html body :is(.kick2,.sysno,.ovl,.shead .ovl){margin-bottom:var(--uv-s3)}
+html body :is(.h2x,.sec-h h2,.shead h2,.figs-h h2){margin-top:0;margin-bottom:var(--uv-s4)}
+html body :is(.lede3,.shead p){margin-top:0;margin-bottom:var(--uv-s6);max-width:70ch}
+
+/* body copy: paragraphs breathe, lists stay tight to their lead-in */
+html body p + p{margin-top:var(--uv-s4)}
+html body p + ul,
+html body p + ol,
+html body p + table,
+html body p + .rc-grid{margin-top:var(--uv-s5)}
+html body li + li{margin-top:var(--uv-s2)}
+
+/* --------------------------------------------------------------------------
+   4. INTERACTION STATES — every control gets hover, active and a focus ring
+      that is visible on paper and on photography alike (white core + dark halo).
+   -------------------------------------------------------------------------- */
+html body :where(a,button,[role="button"],[role="tab"],summary,input,select,textarea,[tabindex]):focus-visible{
+  outline:2.5px solid var(--uv-focus)!important;
+  outline-offset:2px!important;
+  box-shadow:var(--uv-ring)!important;
+  border-radius:inherit;
+  text-decoration:none;
+}
+html body :where(a,button,[role="button"],[role="tab"],summary,input,select,textarea):focus:not(:focus-visible){outline:none!important}
+
+/* links in running text */
+html body .art a,html body .lg a,html body dd a{text-underline-offset:3px;text-decoration-thickness:1px;
+  transition:text-decoration-thickness var(--uv-t-fast) var(--uv-ease),color var(--uv-t-fast) var(--uv-ease)}
+@media (hover:hover){
+  html body .art a:hover,html body .lg a:hover,html body dd a:hover{text-decoration-thickness:2px}
+}
+
+/* buttons: one step darker, 1px lift, no layout shift */
+html body :is(.btn,.btn-fill,.btn-line,.srch-go,.btn-login,.pf-act button,.u-a11y button){
+  transition:background-color var(--uv-t-fast) var(--uv-ease),border-color var(--uv-t-fast) var(--uv-ease),
+    color var(--uv-t-fast) var(--uv-ease),transform var(--uv-t-fast) var(--uv-ease),
+    box-shadow var(--uv-t-fast) var(--uv-ease);
+}
+@media (hover:hover){
+  html body .btn-fill:hover,
+  html body .srch-go:hover,
+  html body .btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 16px -8px rgba(38,23,18,.5)}
+  html body .btn-line:hover{transform:translateY(-1px)}
+}
+html body :is(.btn,.btn-fill,.btn-line,.srch-go,.btn-login):active{transform:translateY(0)!important;box-shadow:none!important}
+html body :is(.btn,button)[disabled],
+html body .is-disabled{opacity:.42!important;cursor:not-allowed!important;transform:none!important;box-shadow:none!important}
+
+/* chips, tabs, in-page section map, filter buttons */
+html body :is(.chip,.kbmap a,.pf-chips button,.fltr button,.aud-chip,.uv-chips button,.subnav a){
+  transition:background-color var(--uv-t-fast) var(--uv-ease),border-color var(--uv-t-fast) var(--uv-ease),
+    color var(--uv-t-fast) var(--uv-ease),transform var(--uv-t-fast) var(--uv-ease);
+}
+@media (hover:hover){
+  html body .kbmap a:hover{background:rgba(38,23,18,.06);transform:translateY(-1px)}
+  html body .chip:hover{border-color:currentColor}
+}
+html body .kbmap a:active{transform:translateY(0)}
+
+/* nav: current page is marked in the bar, inside the dropdowns and in the drawer */
+html body .mnav .nl{position:relative;transition:color var(--uv-t-fast) var(--uv-ease)}
+html body .mnav .nl.on,
+html body .mnav .nl.grp-on{color:var(--crim,var(--c-bark-200))}
+html body .mnav .nl.on::after{
+  content:'';position:absolute;inset-inline:0;bottom:-7px;height:2px;border-radius:2px;
+  background:var(--crim,var(--c-bark-200));
+}
+html body .mnav .dd a{position:relative;transition:color var(--uv-t-fast) var(--uv-ease),padding-inline-start var(--uv-t-fast) var(--uv-ease)}
+html body .mnav .dd a[aria-current="page"]{font-weight:800;color:var(--crim,var(--c-bark-200))}
+@media (hover:hover){
+  html body .mnav .dd a:hover{padding-inline-start:4px}
+}
+/* the dropdowns were hover-only; .open is set from the keyboard by uv-craft.js */
+html body .mnav > div.open > .dd,
+html body .mnav > div:focus-within > .dd{opacity:1;visibility:visible;transform:none}
+html body .md-b a.on,html body .md-b a[aria-current="page"]{color:var(--crim,var(--c-bark-200));font-weight:800}
+
+/* form controls: one height, one border, one focus treatment */
+html body :where(input[type="text"],input[type="email"],input[type="tel"],input[type="search"],
+  input[type="number"],input[type="date"],select,textarea){
+  border-radius:var(--uv-radius);
+  transition:border-color var(--uv-t-fast) var(--uv-ease),box-shadow var(--uv-t-fast) var(--uv-ease),background-color var(--uv-t-fast) var(--uv-ease);
+}
+html body :where(input,select,textarea):focus-visible{border-color:var(--crim,var(--c-bark-200))!important}
+html body :where(input,textarea)::placeholder{color:color-mix(in srgb,currentColor 62%,transparent);opacity:1}
+
+/* --------------------------------------------------------------------------
+   5. ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+/* skip link: always the first thing the keyboard meets, never a hidden tab stop */
+html body .skiplink{
+  position:fixed;top:-70px;inset-inline-start:16px;z-index:1200;
+  display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:0 0 10px 10px;
+  font-size:var(--uv-t-ui);font-weight:800;text-decoration:none;
+  transition:top var(--uv-t-fast) var(--uv-ease);
+}
+html body .skiplink:focus-visible,
+html body .skiplink:focus{top:0}
+/* anchor targets clear the sticky masthead */
+html body :target{scroll-margin-top:112px}
+
+/* text over photography: a shadow so titles keep AA on the brightest banner */
+html body .phead h1,
+html body .phead .lede,
+html body .phead .sysno{text-shadow:0 1px 2px rgba(20,12,9,.55),0 8px 28px rgba(20,12,9,.45),0 0 46px rgba(20,12,9,.32)}
+html body .phead .crumb{text-shadow:0 1px 2px rgba(20,12,9,.5)}
+
+/* selection + high-contrast preference */
+html body ::selection{background:rgba(138,20,50,.9);color:#fff}
+@media (prefers-contrast:more){
+  html body{--uv-focus-halo:#000}
+}
+
+/* reduced motion: kill reveal, parallax, count-ups and every transition */
+@media (prefers-reduced-motion:reduce){
+  html body *,html body *::before,html body *::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+  html body .rv,html body .in,html body [class*="rv-"]{opacity:1!important;transform:none!important}
+  html body .hbg{transform:none!important}
+}
+
+/* --------------------------------------------------------------------------
+   6. PAGE FURNITURE — breadcrumb, back-to-top
+   -------------------------------------------------------------------------- */
+html body .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--uv-s2)}
+html body .crumb a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color var(--uv-t-fast) var(--uv-ease),color var(--uv-t-fast) var(--uv-ease)}
+@media (hover:hover){html body .crumb a:hover{border-bottom-color:currentColor}}
+html body .crumb b{font-weight:700}
+
+/* back to top: out of the tab order until it is actually shown */
+html body #toTop{
+  transition:opacity var(--uv-t-mid) var(--uv-ease),transform var(--uv-t-mid) var(--uv-ease),background-color var(--uv-t-fast) var(--uv-ease);
+}
+html body #toTop:not(.show){visibility:hidden}
+html body #toTop.show{visibility:visible}
+@media (hover:hover){html body #toTop:hover{transform:translateY(-2px)}}
+html body #toTop:active{transform:translateY(0)}
+
+/* --------------------------------------------------------------------------
+   7. IMAGE + CLS HYGIENE
+      width/height attributes are set on every <img> in the build; this keeps
+      them responsive. :where() keeps specificity at 0 so component rules that
+      deliberately set an image height still win.
+   -------------------------------------------------------------------------- */
+html body :where(img[width][height]){height:auto;max-width:100%}
+
+/* kb14: logo keeps its natural aspect ratio everywhere */
+.brand img,.ft-brand img,.in-mark{width:auto!important;object-fit:contain}
+.ft-brand img{height:44px}
+
+/* kb14: program-fee panel empty state reads as deliberate, not an empty box */
+.pfc-r:has(> .pfc-e){display:grid;place-items:center;text-align:center;padding:36px 28px}
+.pfc-e{display:grid;justify-items:center;gap:14px;max-width:32ch;font-size:17px;font-weight:700;line-height:1.85}
+.pfc-e::before{content:"";width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:radial-gradient(circle,rgba(255,255,255,.55) 0 1.6px,transparent 1.7px) 50% 50%/9px 9px}
+
+/* kb15 polish — typographic wrapping and micro-label legibility (additive, no layout change) */
+p, li, .lede, .lead, .uv-p { text-wrap: pretty; }
+span.uv-rk, .tag, .youtag { font-size: 11px; letter-spacing: .01em; }
+
+/* kb15: paperless 3-step flow — stack on phones so Arabic does not break one word per line */
+@media (max-width:640px){
+  .fl-track{grid-template-columns:1fr;gap:14px}
+  .fl-track::before{display:none}
+  .fl{display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:center;padding:18px 20px;text-align:start}
+  .fl .n{grid-row:span 2;margin:0}
+  .fl h4{margin-bottom:4px}
+  .fl p{font-size:12.5px;line-height:1.7}
+}
+
+/* kb17 · masthead surface: transparent at the top of the page, solid once scrolled.
+   Measured what sits behind the bar on every page at both widths before choosing text colours:
+   - 62 interior pages, 1440 and 390: the band under the header is light paper (0.87-0.88 luminance),
+     so the bar goes transparent and keeps its existing dark text (bark on paper, ~8:1, AA).
+   - homepages from 1101px up: the mast is position:fixed over the hero photo (0.01-0.06 luminance),
+     so it stays white text over a soft top scrim (~7:1 or better).
+   - homepages below 1101px: the hero sits below the header and the band behind it is light paper,
+     so the text stays dark there. Nothing is white on paper.
+   The .scrolled state is untouched: it still paints the solid bar. */
+html body .mast{transition:background-color .28s var(--uv-ease,ease),box-shadow .28s var(--uv-ease,ease)}
+html body .mast:not(.scrolled){
+  background:transparent!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-shadow:none!important;border-bottom-color:transparent!important;
+}
+@media (min-width:1101px){
+  html body:has(#hero.hero-a) .mast:not(.scrolled){
+    background:linear-gradient(to bottom,rgba(18,11,8,.46) 0%,rgba(18,11,8,.20) 62%,rgba(18,11,8,0) 100%)!important;
+  }
+  html body:has(#hero.hero-a) .mast:not(.scrolled) :is(.brand .wm b,.brand .wm span,.mnav .nl,.mnav .nl svg){color:#fff!important}
+  html body:has(#hero.hero-a) .mast:not(.scrolled) .mnav .nl:hover{color:#fff!important}
+  html body:has(#hero.hero-a) .mast:not(.scrolled) .sicon{color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+  html body:has(#hero.hero-a) .mast:not(.scrolled) .sicon svg{stroke:#fff!important}
+  html body:has(#hero.hero-a) .mast:not(.scrolled) .macts .u-lang{color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+  html body:has(#hero.hero-a) .mast:not(.scrolled) .macts .u-lang:hover{background:#fff!important;color:var(--crim,#795547)!important}
+}
+
+/* kb18 · the alumni row holds a single testimonial, so it spans the row
+   instead of sitting in the first of three columns with two empty columns beside it.
+   Only the three-column layout needs this; below 1101px the grid is already one column. */
+@media (min-width:1101px){
+  .al-grid > .al-card:only-child{grid-column:1/-1}
+  .al-grid > .al-card:only-child p,
+  .al-grid > .al-card:only-child q{max-width:78ch}
+}
+
+/* ===== kb26 · footer: smaller, calmer, one grouping (all 64 pages) ===== */
+footer{position:relative;z-index:96}
+footer .ft-top{padding-top:52px;padding-bottom:40px;grid-template-columns:minmax(200px,1.25fr) repeat(3,minmax(0,1fr)) minmax(252px,1.3fr);gap:0 28px;align-items:start}
+footer .ft-brand .un{font-size:12.5px;letter-spacing:.04em;margin-top:8px;opacity:.72}
+footer .ft-brand p{font-size:14.5px!important;line-height:1.75!important;margin-bottom:0;max-width:34ch;opacity:.82}
+footer .ft-brand .b img{width:44px;height:44px}
+footer .ft-col h5{font-size:12px;letter-spacing:.08em;margin-bottom:10px}
+footer .ft-col a{font-size:13.5px;line-height:1.55;padding:4px 0}
+footer .ft-col{padding-top:2px}
+footer .ft-contact li{font-size:14px!important;line-height:1.5!important;margin-bottom:10px;white-space:nowrap!important}
+footer .ft-contact li:first-child{white-space:normal!important}
+footer .ft-contact svg{width:14px;height:14px}
+footer .ft-bot{padding:16px 0}
+footer .ft-bot span,footer .ft-bot nav a{font-size:12.5px}
+footer .ft-bot nav a{padding:4px 0}
+footer .ft-bot nav{gap:22px}
+@media (max-width:900px){
+  footer .ft-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 22px;padding-top:40px;padding-bottom:30px}
+  footer .ft-brand{grid-column:1/-1}
+  footer .ft-brand p{max-width:44ch}
+  footer .ft-col h5{margin-bottom:6px}
+  footer .ft-col a{font-size:13px;line-height:1.5;padding:3px 0}
+  footer .ft-contact{font-size:12.5px!important}
+  footer .ft-contact li{font-size:12.5px!important;margin-bottom:7px;white-space:nowrap!important}
+  footer .ft-contact li:first-child{white-space:normal!important}
+  footer .ft-bot{padding:14px 0}
+  footer .ft-bot .wrap{gap:10px}
+  footer .ft-bot nav{gap:16px;flex-wrap:wrap}
+}
+
+/* ===== kb26 · interior page heads: hierarchy and action sizing ===== */
+.phead h1{letter-spacing:-.018em}
+html[lang="ar"] .phead h1{letter-spacing:0}
+.phead .lede{max-width:62ch;line-height:1.68}
+.phead .cta .btn{font-size:15.5px!important;padding:15px 26px!important}
+@media (max-width:760px){
+  section.phead.phead h1{font-size:34px!important;line-height:1.22!important}
+  section.phead.phead .lede.lede{font-size:16.5px!important;line-height:1.68!important;max-width:46ch}
+  .phead .cta .btn{font-size:15px!important;padding:13px 20px!important}
+}
+
+/* ===== kb26 · detail sweep: no label text under 11px ===== */
+.tag{font-size:11.5px!important;line-height:1.45!important}
+.youtag{font-size:11px!important;line-height:1.4!important}
+.phd span{font-size:11.5px!important;line-height:1.4!important}
+.uv-rk{font-size:11.5px!important;line-height:1.4!important}
+
+/* ===== kb26 · top band: the utility strip reads as part of the page, not a heavy bar ===== */
+body:has(.phead) .util{background:transparent;color:var(--c-bark-200,#795547);border-bottom:1px solid rgba(121,85,71,.12)}
+body:has(.phead) .util a,body:has(.phead) .util span,body:has(.phead) .util button{color:inherit}
+.tag.tag{font-size:11.5px!important;line-height:1.45!important}
+
+/* kb35 - heading orphans on narrow viewports: balance line lengths so a heading
+   does not leave a single word alone on its last line. Landing pages only. */
+@media (max-width:760px){
+#quick :is(h1,h2,h3,h4,h5),#numbers :is(h1,h2,h3,h4,h5),#systems :is(h1,h2,h3,h4,h5),#gateways :is(h1,h2,h3,h4,h5),#faculties :is(h1,h2,h3,h4,h5),#research :is(h1,h2,h3,h4,h5),#support :is(h1,h2,h3,h4,h5),#events :is(h1,h2,h3,h4,h5),#news :is(h1,h2,h3,h4,h5),#about :is(h1,h2,h3,h4,h5),#vtools :is(h1,h2,h3,h4,h5),#stmt :is(h1,h2,h3,h4,h5),#mband :is(h1,h2,h3,h4,h5),#pquote :is(h1,h2,h3,h4,h5),#cta2 :is(h1,h2,h3,h4,h5),#findprog :is(h1,h2,h3,h4,h5),#hero :is(h1,h2,h3,h4,h5){text-wrap:balance}
+}
+
+/* kb35b - the featured news card let its date break mid-value on narrow screens
+   ("November 18," / "2026"). Keep each meta item intact and let the row wrap as
+   units, matching what the three smaller news cards already do. */
+#news .news-feat .nmeta{flex-wrap:wrap}
+#news .news-feat .nmeta .cat,
+#news .news-feat .nmeta .dt{white-space:nowrap}
+
+/* ============================================================
+   Brand masthead: brown header on every page that has no photo hero
+   (landing/index keep the transparent-over-photo treatment)
+   ============================================================ */
+body:not(:has(#hero.hero-a)) header.mast{
+  background:#795547!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.14);
+}
+body:not(:has(#hero.hero-a)) header.mast .brand img{filter:brightness(0) invert(1)}
+body:not(:has(#hero.hero-a)) header.mast .brand .wm b,
+body:not(:has(#hero.hero-a)) header.mast .brand .wm span{color:#fff!important}
+body:not(:has(#hero.hero-a)) header.mast .mnav .nl{color:#fff!important}
+body:not(:has(#hero.hero-a)) header.mast .mnav .nl svg{stroke:#fff}
+body:not(:has(#hero.hero-a)) header.mast .mnav .nl::after{background:#fff!important}
+body:not(:has(#hero.hero-a)) header.mast .macts .sicon{color:#fff!important;border-color:rgba(255,255,255,.5)!important}
+body:not(:has(#hero.hero-a)) header.mast .macts .sicon svg{stroke:#fff}
+body:not(:has(#hero.hero-a)) header.mast .btn-login{background:#fff!important;color:#795547!important;box-shadow:none}
+body:not(:has(#hero.hero-a)) header.mast .btn-login:hover{background:#f6ece5!important;color:#5c4034!important}
+body:not(:has(#hero.hero-a)) .util{background:#795547!important;border-bottom:0!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.10)}
+body:not(:has(#hero.hero-a)) .util a,
+body:not(:has(#hero.hero-a)) .util button,
+body:not(:has(#hero.hero-a)) .util span,
+body:not(:has(#hero.hero-a)) .util nav a{color:rgba(255,255,255,.9)!important}
+body:not(:has(#hero.hero-a)) .util svg{stroke:rgba(255,255,255,.9)}
+body:not(:has(#hero.hero-a)) .util a:hover{color:#fff!important}
+
+/* system cards: readable text on the dark hover state */
+.scard:hover h3,.scard:hover h3 b{color:#fff!important}
+.scard:hover .tag{color:rgba(255,255,255,.86)!important}
+.scard:hover li,.scard:hover ul{color:rgba(255,255,255,.92)!important}
+.scard:hover .go{color:#fff!important}
+.scard:hover .go svg{stroke:#fff}
+.sys-grid .scard:hover .tag{color:rgba(255,255,255,.88)!important}
+.sys-grid .scard:hover ul li{color:rgba(255,255,255,.93)!important}
+.sys-grid .scard:hover .go{color:#fff!important}
+
+/* language toggle + search icon on the brown masthead of pages without a photo hero */
+html body:not(:has(#hero.hero-a)) .mast .macts .u-lang,
+html body:not(:has(#hero.hero-a)) .mast .macts .sicon,
+html body:not(:has(#hero.hero-a)) .mast .u-l .u-lang{
+  color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+html body:not(:has(#hero.hero-a)) .mast .macts .u-lang:hover{
+  background:#fff!important;color:var(--crim,#795547)!important}
+html body:not(:has(#hero.hero-a)) .mast .macts .sicon svg{
+  stroke:#fff!important}
+
+/* v312 · page transitions: the page leaves softly instead of cutting */
+html.uv-js body{transition:opacity .17s ease,transform .17s ease}
+html.uv-leaving body{opacity:0;transform:translateY(-5px)}
+@media (prefers-reduced-motion: reduce){html.uv-leaving body{opacity:1;transform:none}}
+
+/* v312 · scroll progress: a 2px hairline that fills as the page is read */
+#uv-prog{position:fixed;inset-inline:0;top:0;height:2px;z-index:9998;pointer-events:none;
+  background:linear-gradient(90deg,var(--crim,#795547),var(--c-brass-700,#b08d57));
+  transform:scaleX(0);transform-origin:0 50%;opacity:0;transition:opacity .3s ease}
+html[dir=rtl] #uv-prog{transform-origin:100% 50%}
+#uv-prog.on{opacity:.9}
+
+/* v312 · portal tables: easier to read across a long row */
+.bm-t tbody tr:nth-child(even){background:rgba(121,85,71,.04)}
+.bm-t tbody tr{transition:background-color .15s ease}
+.bm-t tbody tr:hover{background:rgba(121,85,71,.08)}
+
+/* footer column headings keep the h5 look while reading as h3 for assistive tech */
+footer h3.ft-h,footer h3{font-size:12px;letter-spacing:.08em;margin-bottom:10px;font-weight:700;line-height:1.4}
+
+.ft-contact a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.ft-contact a:hover{border-bottom-color:currentColor}
+.ct-card a[href^="tel"]{direction:ltr;unicode-bidi:embed}
+
+/* ---- illustrated campus map (contact page) ---- */
+.uvmap{position:relative;width:100%;height:100%;min-height:340px;overflow:hidden;background:#f1eee7}
+.uvmap-svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .35s ease}
+.uvmap .uvb rect{transition:filter .2s ease,transform .2s ease;transform-box:fill-box;transform-origin:center}
+.uvmap .uvb:hover rect{filter:brightness(1.12) drop-shadow(0 6px 14px rgba(80,50,30,.25));transform:translateY(-2px)}
+.uvmap-zoom-ui{position:absolute;right:14px;left:auto;top:14px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.uvmap-z{width:30px;height:30px;border-radius:8px;border:1px solid rgba(120,100,85,.25);background:rgba(255,255,255,.94);color:#5b4036;font:700 17px/1 SG,Arial;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 14px -8px rgba(60,40,25,.5)}
+.uvmap-z:hover{background:#fff}
+.uvmap-legend{position:absolute;left:14px;right:auto;top:14px;display:flex;gap:12px;background:rgba(255,255,255,.94);border:1px solid rgba(120,100,85,.18);border-radius:9px;padding:7px 11px;font:600 11.5px/1 SG,UVArabic,Arial;color:#6b5b4d;z-index:3}
+.uvmap-legend span{display:inline-flex;align-items:center;gap:6px}
+.uvmap-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.uvmap-legend .lg-b{background:#8a6248}.uvmap-legend .lg-r{background:#fff;border:1.5px solid #ded7cd}.uvmap-legend .lg-g{background:#2f2a26}
+.uvmap-open{position:absolute;inset-inline-end:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:#8a6248;color:#fff;text-decoration:none;font:800 12px/1 SG,UVArabic,Arial;box-shadow:0 10px 24px -12px rgba(60,35,20,.8);z-index:3}
+.uvmap-open:hover{background:#6f4c37}
+.uvmap-open svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.uvmap{min-height:280px}.uvmap-legend{display:none}.uvmap-open{padding:8px 11px;font-size:11px}}
+
+/* v371 — real Google Maps embed replaces the illustration */
+.campusmap{position:relative;min-height:340px;height:100%;background:#e8e5df;overflow:hidden;border-inline-end:1px solid var(--line)}
+.campusmap-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block}
+.campusmap-cta{position:absolute;inset-inline-start:14px;top:14px;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:#8a2c2c;color:#fff;text-decoration:none;font:800 11.5px/1 SG,UVArabic,Arial;box-shadow:0 10px 24px -12px rgba(60,20,20,.9);z-index:2}
+.campusmap-cta:hover{background:#6f2323}
+.campusmap-cta svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.campusmap-attr{position:absolute;inset-inline-end:6px;bottom:4px;font:600 9px/1 SG,Arial;color:#5b5651;background:rgba(255,255,255,.78);padding:3px 5px;border-radius:4px;z-index:2}
+.campusmap-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;background:var(--c-paper-1000);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.campusmap-top b{font-size:12.5px;font-weight:900;color:var(--ink)}
+.campusmap-top a{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--crim);text-decoration:none;white-space:nowrap}
+.campusmap-top a svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.campusmap-top a:hover{text-decoration:underline}
+.campusmap-f{flex:1 1 auto;width:100%;min-height:300px;border:0;display:block;filter:saturate(.96) contrast(1.02)}
+@media(max-width:900px){.campusmap{min-height:300px}.campusmap-f{min-height:260px}}
+
+/* ===== v373 — interactive campus map ===== */
+.campmap{position:relative;display:grid;grid-template-columns:1fr 336px;height:620px;margin-top:34px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#eef2e6;min-height:600px}
+.cmp-stage{position:relative;overflow:hidden;background:radial-gradient(130% 110% at 46% 4%,#f7f9f1 0%,#e7eeda 62%,#dde6cf 100%)}
+.cmp-canvas{position:absolute;inset:0;display:block;transform-origin:50% 55%;transition:transform .38s cubic-bezier(.22,.61,.36,1)}
+.cmp-canvas svg{width:100%;height:100%;display:block}
+.cmp-canvas .cmap-b{cursor:pointer;transition:filter .18s ease,opacity .18s ease}
+.cmp-canvas .cmap-b:hover{filter:brightness(1.04) drop-shadow(0 10px 14px rgba(70,50,30,.22))}
+.cmp-canvas .cmap-b.on{filter:brightness(1.05) drop-shadow(0 12px 16px rgba(70,50,30,.3))}
+.cmp-canvas .cmap-b.on polygon{stroke:#8a2c2c;stroke-width:1.6}
+.cmp-canvas.dimmed .cmap-b{opacity:.32}
+.cmp-canvas.dimmed .cmap-b.hit{opacity:1}
+.cmp-canvas .cmap-lab{pointer-events:none}
+.cmp-zoom{position:absolute;inset-inline-end:14px;bottom:14px;display:flex;flex-direction:column;gap:7px;z-index:4}
+.cmp-zoom button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(120,100,85,.22);background:rgba(255,255,255,.95);color:#4a3f34;font:700 16px/1 SG,Arial;cursor:pointer;box-shadow:0 8px 18px -10px rgba(60,40,25,.55);display:grid;place-items:center}
+.cmp-zoom button:hover{background:#fff;color:#8a2c2c}
+.cmp-legend{position:absolute;inset-inline-start:14px;bottom:14px;display:flex;gap:14px;background:rgba(255,255,255,.94);border:1px solid rgba(120,100,85,.16);border-radius:10px;padding:8px 12px;font:700 11px/1 SG,UVArabic,Arial;color:#5b4f42;z-index:4}
+.cmp-legend span{display:inline-flex;align-items:center;gap:6px}
+.cmp-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cmp-panel{background:var(--c-paper-1000);border-inline-start:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.cmp-head{padding:18px 18px 12px;border-bottom:1px solid var(--line2)}
+#campmap .cmp-head b{display:block;font-size:15px;font-weight:900;color:var(--ink)}
+#campmap .cmp-head span{display:block;font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.7}
+.cmp-search{display:flex;align-items:center;gap:8px;margin:14px 18px 10px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#fbfaf7}
+.cmp-search svg{width:15px;height:15px;stroke:#9a8b7c;stroke-width:2.2;fill:none;stroke-linecap:round;flex-shrink:0}
+#campmap .cmp-search input{flex:1;border:0;background:transparent;font:600 12.5px/1 SG,UVArabic,Arial;color:var(--ink);outline:none}
+.cmp-cats{display:flex;flex-wrap:wrap;gap:7px;padding:0 18px 12px}
+#campmap .cmp-chip{border:1px solid var(--line);background:#fbfaf7;color:#6b5b4d;font:700 11.5px/1 SG,UVArabic,Arial;padding:7px 11px;border-radius:999px;cursor:pointer;transition:.15s}
+.cmp-chip:hover{border-color:#cbb9a6}
+.cmp-chip.on{background:#8a2c2c;border-color:#8a2c2c;color:#fff}
+#campmap .cmp-list{list-style:none!important;margin:0;padding:0 10px 16px;overflow:auto;flex:1;min-height:0}
+#campmap .cmp-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;cursor:pointer;font:700 12.5px/1.2 SG,UVArabic,Arial;color:#3f362c}
+.cmp-item:hover{background:#f6f2ea}
+.cmp-item.on{background:#f4e9e4;color:#8a2c2c}
+#campmap .cmp-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+#campmap .cmp-nm{flex:1}
+#campmap .cmp-code{font:700 10px/1 SG,Arial;color:#a2957f;letter-spacing:.06em}
+.cmp-detail{position:absolute;inset-inline:16px;bottom:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 22px 50px -24px rgba(50,35,20,.55);z-index:5;max-width:520px}
+.cmp-detail[hidden]{display:none}
+#campmap .cmp-detail h4{margin:0 0 6px;font-size:15px;font-weight:900;color:var(--ink)}
+#campmap .cmp-tag{display:inline-block;font:800 10.5px/1 SG,UVArabic,Arial;color:#8a2c2c;background:#f7ece8;padding:4px 8px;border-radius:6px;margin-bottom:8px}
+#campmap .cmp-detail p{margin:0 0 12px;font-size:12.5px;line-height:1.8;color:#5b4f42}
+#campmap .cmp-go{display:inline-flex;align-items:center;gap:6px;background:#8a2c2c;color:#fff;text-decoration:none;font:800 11.5px/1 SG,UVArabic,Arial;padding:9px 14px;border-radius:999px}
+.cmp-go:hover{background:#6f2323}
+.cmp-x{position:absolute;inset-inline-end:10px;top:8px;border:0;background:transparent;font:400 20px/1 SG,Arial;color:#a2957f;cursor:pointer}
+.cmp-x:hover{color:#8a2c2c}
+.cmp-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.cmp-fact{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);background:var(--c-paper-1000);border-radius:14px;padding:14px 16px}
+#campmap .cmp-fact b{font-size:15px;line-height:1.2}
+#campmap .cmp-fact span{font-size:12px;line-height:1.75;color:#5b4f42;font-weight:600}
+@media(max-width:1000px){
+  .campmap{grid-template-columns:1fr;min-height:0}
+  .cmp-stage{min-height:440px}
+  .cmp-panel{border-inline-start:0;border-top:1px solid var(--line);max-height:320px}
+  .cmp-legend{display:none}
+  .cmp-facts{grid-template-columns:1fr 1fr}
+  .campmap.has-sel .cmp-panel{display:none}
+  .campmap.has-sel .cmp-stage{min-height:480px}
+}
+@media(max-width:620px){
+  .cmp-stage{min-height:380px}
+  .cmp-facts{grid-template-columns:1fr}
+  .cmp-detail{inset-inline:10px;bottom:10px;padding:14px}
+}
+
+#campmap .cmp-list .cmp-item{font-size:12.5px!important;line-height:1.25!important;padding:9px 10px!important;font-weight:700!important}
+#campmap .cmp-list .cmp-nm{font-size:12.5px!important}
+#campmap .cmp-list .cmp-code{font-size:10px!important}
+#campmap .cmp-head b{font-size:15px!important;line-height:1.3!important}
+#campmap .cmp-head span{font-size:11.5px!important;line-height:1.7!important}
+#campmap .cmp-detail h4{font-size:15px!important}
+#campmap .cmp-detail p{font-size:12.5px!important;line-height:1.8!important}
+#campmap .cmp-fact span{font-size:12px!important;line-height:1.7!important}
+#campmap .cmp-fact b{font-size:15px!important}
+
+@media(max-width:1000px){.campmap{height:auto}}
+@media(max-width:620px){.cmp-stage{min-height:330px}.cmap-lab{display:none}.cmp-facts{grid-template-columns:1fr}}
+
+/* v374 — room & floor detail inside the campus map */
+#campmap .cmp-floors{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+#campmap .cmp-fbtn{border:1px solid var(--line);background:#fbfaf7;color:#6b5b4d;font:700 11px/1 SG,UVArabic,Arial;padding:6px 10px;border-radius:999px;cursor:pointer;transition:.15s}
+#campmap .cmp-fbtn:hover{border-color:#cdbfae}
+#campmap .cmp-fbtn.on{background:#8a2c2c;border-color:#8a2c2c;color:#fff}
+#campmap .cmp-rooms{list-style:none!important;margin:0 0 12px;padding:0;max-height:190px;overflow:auto;display:grid;gap:1px}
+#campmap .cmp-room{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:9px;font:700 12px/1.35 SG,UVArabic,Arial;color:#3f362c;margin:0!important}
+#campmap .cmp-room i{width:8px;height:8px;border-radius:2px;flex-shrink:0;display:block}
+#campmap .cmp-rn{flex:1;display:block}
+#campmap .cmp-rn em{display:block;font:600 10.5px/1.5 SG,UVArabic,Arial;color:#8d7f70;font-style:normal}
+#campmap .cmp-rc{font:800 10.5px/1 SG,Arial;color:#8a7a68;letter-spacing:.04em}
+#campmap .cmp-room.on{background:#f4e9e4;box-shadow:inset 0 0 0 1px #e6d3cb}
+#campmap .cmp-reshead{font:800 10.5px/1 SG,UVArabic,Arial;color:#a2957f;padding:10px 10px 6px;letter-spacing:.04em}
+#campmap .cmp-sub{display:block;font:600 10px/1.5 SG,UVArabic,Arial;color:#9a8b7c;font-style:normal;margin-top:2px}
+#campmap .cmp-detail{max-height:calc(100% - 30px);overflow:auto}
+#campmap .cmp-detail p{margin-bottom:10px}
+@media(max-width:620px){#campmap .cmp-rooms{max-height:150px}}
+
+/* v374b — building detail lives in the side panel, map stays clear */
+#campmap .cmp-detail{position:static;inset:auto;max-width:none;max-height:none;margin:0 10px 8px;padding:14px 14px 12px;border-radius:14px;border:1px solid var(--line);background:#fdfcf9;box-shadow:none;overflow:visible}
+#campmap .cmp-detail[hidden]{display:none}
+#campmap .cmp-detail .cmp-x{top:6px;inset-inline-end:8px}
+#campmap .cmp-detail h4{padding-inline-end:22px}
+#campmap .cmp-rooms{max-height:150px}
+#campmap.has-sel .cmp-cats{display:none}
+#campmap.has-sel .cmp-head span{display:none}
+@media(max-width:1000px){
+  #campmap.has-sel .cmp-list{display:none}
+  #campmap .cmp-panel{max-height:460px}
+  #campmap .cmp-rooms{max-height:190px}
+}
+
+/* v374c — panel scrolls, detail card positions its own close button */
+#campmap .cmp-detail{position:relative}
+#campmap .cmp-panel{overflow-y:auto}
+#campmap.has-sel .cmp-list{flex:0 0 auto;max-height:170px}
+@media(max-width:1000px){#campmap .cmp-panel{max-height:520px}#campmap.has-sel .cmp-list{max-height:150px}}
+
+/* v374d — on phones the panel stays visible with the building detail */
+@media(max-width:1000px){
+  #campmap.has-sel .cmp-panel{display:flex}
+  #campmap.has-sel .cmp-stage{min-height:320px}
+  #campmap .cmp-detail{margin:0 10px 10px}
+}
+
+/* v374e — rooms window shows exactly three rows */
+#campmap .cmp-rooms{max-height:156px}
+@media(max-width:620px){#campmap .cmp-rooms{max-height:156px}}
+
+/* v374f — control room-row metrics against page-level li rules */
+#campmap .cmp-room{line-height:1.28!important;padding:6px 8px!important;min-height:0!important}
+#campmap .cmp-rn{line-height:1.28!important}
+#campmap .cmp-rn em{line-height:1.5!important;margin:1px 0 0!important}
+
+/* v375 — schematic floor plan inside the building card */
+#campmap .cmp-plan{margin:0 0 10px;padding:6px 7px;border:1px solid var(--line);border-radius:11px;background:#fff}
+#campmap .cmp-plan-svg{display:block;width:100%;height:auto}
+#campmap .cmp-planroom{cursor:pointer}
+#campmap .cmp-planroom:hover rect{fill-opacity:.26}
+#campmap .cmp-planroom:focus{outline:none}
+#campmap .cmp-planroom:focus rect{stroke-width:2}
+
+/* v375b — directions button sits with the category tag so it never scrolls away */
+#campmap .cmp-tagrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+#campmap .cmp-tagrow .cmp-tag{margin:0}
+#campmap .cmp-tagrow .cmp-go{padding:7px 11px;font-size:10.5px;white-space:nowrap}
+
+/* v377 — building facts inside the card */
+#campmap .cmp-stats{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+#campmap .cmp-stats span{display:inline-flex;align-items:baseline;gap:4px;background:#f3efe6;border:1px solid #e6ddcd;border-radius:8px;padding:5px 8px;font:600 10.5px/1 SG,UVArabic,Arial;color:#7a6a58}
+#campmap .cmp-stats b{font:800 13px/1 SG,Arial;color:#3b332b}
+#campmap .cmp-info{list-style:none!important;margin:0 0 9px!important;padding:0!important;display:grid;gap:4px}
+#campmap .cmp-info li{display:flex;align-items:center;gap:7px;font:600 11px/1.4 SG,UVArabic,Arial;color:#6b5b4d;margin:0!important}
+#campmap .cmp-info i{font-style:normal;font-size:11px;width:14px;display:flex;align-items:center;justify-content:center;opacity:.75}
+#campmap .cmp-info i svg{width:13px;height:13px;display:block}
+#campmap .cmp-info span{flex:0 0 auto;color:#9a8b7c}
+#campmap .cmp-info b{font-weight:800;color:#3b332b;text-align:end;flex:1}
+#campmap .cmp-fac{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+#campmap .cmp-fac span{font:700 10px/1 SG,UVArabic,Arial;color:#6b5b4d;background:#fbf8f1;border:1px solid #e6ddcd;border-radius:999px;padding:5px 8px}
